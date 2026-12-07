@@ -65,9 +65,9 @@ Do not change it without telling the whole team.
 Round 2 already includes basic quote highlighting and the verification stats in the response.
 
 ## STATUS (update this)
-- [ ] SP0 repo + stub deployed on Render
-- [ ] SP1 types.ts agreed
-- [ ] SP2 taxonomy + rules
+- [x] SP0 repo + stub deployed on Render
+- [x] SP1 types.ts agreed
+- [x] SP2 taxonomy + rules
 - [ ] SP3 Gemini wrapper + prompt
 - [ ] SP4 Zod schema + verifier + tests
 - [ ] SP5 merge, brief, checklist, questions
