@@ -69,7 +69,7 @@ Round 2 already includes basic quote highlighting and the verification stats in 
 - [x] SP1 types.ts agreed
 - [x] SP2 taxonomy + rules
 - [ ] SP3 Gemini wrapper + prompt
-- [ ] SP4 Zod schema + verifier + tests
+- [x] SP4 Zod schema + verifier + tests
 - [ ] SP5 merge, brief, checklist, questions
 - [ ] SP6 route, limits, retry, fallback
 - [ ] SP7 paste + review screen
