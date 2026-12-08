@@ -97,6 +97,22 @@ export function findQuote(
   return { start: hay.start[idx], end: hay.end[idx + needle.length - 1] };
 }
 
+/** Lowercase letter/number tokens of a string (any language). */
+function tokens(s: string): string[] {
+  return normalise(s).text.match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
+/**
+ * The model writes `value`, but only the quote is verified. Keep the model's value only if
+ * every word in it also appears in the quote. Otherwise use the verified quote itself.
+ */
+export function groundValue(value: string | null | undefined, quote: string): string {
+  const v = clean(value);
+  if (!v) return quote;
+  const allowed = new Set(tokens(quote));
+  return tokens(v).every((t) => allowed.has(t)) ? v : quote;
+}
+
 // ---------- Verification ----------
 
 export interface VerifyResult {
@@ -154,7 +170,7 @@ export function verifyItems(original: string, llmItems: LlmItem[]): VerifyResult
       category: raw.category,
       status,
       label: getCategory(raw.category).label,
-      value: status === "confirmed" ? clean(raw.value) ?? exact : null,
+      value: status === "confirmed" ? groundValue(raw.value, exact) : null,
       quote: exact,
       quoteStart: hit.start,
       quoteEnd: hit.end,
