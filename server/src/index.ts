@@ -1,50 +1,29 @@
+import { config } from "./config";
+import { createApp } from "./app";
+import { createProvider } from "./llm/gemini";
+import type { LlmProvider } from "./llm/provider";
 
-import "dotenv/config";
-import path from "path";
-import express from "express";
-import type { AnalyzeRequest, AnalyzeResponse } from "./types";
+let cached: LlmProvider | null | undefined;
 
-const app = express();
+/** Creates the Gemini provider once. Returns null if no key is set (rules-only mode). */
+function getProvider(): LlmProvider | null {
+  if (cached === undefined) {
+    try {
+      cached = createProvider();
+      console.log(`LLM provider ready: ${cached.name}`);
+    } catch (err) {
+      console.warn(`LLM disabled: ${err instanceof Error ? err.message : err}`);
+      cached = null;
+    }
+  }
+  return cached;
+}
 
-app.use(express.json({ limit: "20kb" }));
-
-app.get("/api/health", (_req, res) => {
-  res.json({ ok: true });
+const app = createApp({
+  getProvider,
+  rateLimitPerMinute: config.rateLimitPerMinute,
 });
 
-app.post("/api/analyze", (req, res) => {
-  const { requestText } = req.body as AnalyzeRequest;
-
-  const body: AnalyzeResponse = {
-    mode: "rules_only",
-    originalText: requestText ?? "",
-    items: [],
-    vagueFlags: [],
-    brief: [],
-    checklist: [],
-    questions: [],
-    verification: {
-      checked: 0,
-      passed: 0,
-      downgraded: 0,
-      removed: 0
-    },
-    warnings: ["Stub endpoint: pipeline not built yet."]
-  };
-
-  res.json(body);
-});
-
-const clientDist = path.resolve(__dirname, "../../client/dist");
-
-app.use(express.static(clientDist));
-
-app.get("/{*splat}", (_req, res) => {
-  res.sendFile(path.join(clientDist, "index.html"));
-});
-
-const port = Number(process.env.PORT) || 3000;
-
-app.listen(port, () => {
-  console.log(`BriefReady server on :${port}`);
+app.listen(config.port, () => {
+  console.log(`BriefReady server on :${config.port}`);
 });
