@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { AnalyzeResponse, CategoryId } from "../types";
 import { fullText, newId, toEditableQuestions } from "../lib/export";
-import type { EditableQuestion } from "../lib/export";
+import type { Edits } from "../lib/storage";
 import OriginalText from "./OriginalText";
 import StatusList from "./StatusList";
 import BriefEditor from "./BriefEditor";
@@ -12,18 +12,19 @@ import { WarningBox } from "./States";
 
 interface Props {
   result: AnalyzeResponse;
+  edits: Edits;
+  onEditsChange: (edits: Edits) => void;
   onBack: () => void;
 }
 
 type Tab = "review" | "brief" | "questions";
 
-export default function ReviewScreen({ result, onBack }: Props) {
+export default function ReviewScreen({ result, edits, onEditsChange, onBack }: Props) {
   const { items, verification } = result;
-
+  const { brief, checklist, questions } = edits;
   const [tab, setTab] = useState<Tab>("review");
-  const [brief, setBrief] = useState(result.brief);
-  const [checklist, setChecklist] = useState(result.checklist);
-  const [questions, setQuestions] = useState<EditableQuestion[]>(() => toEditableQuestions(result.questions));
+
+  const update = (patch: Partial<Edits>) => onEditsChange({ ...edits, ...patch });
 
   const counts = {
     confirmed: items.filter((i) => i.status === "confirmed").length,
@@ -31,6 +32,7 @@ export default function ReviewScreen({ result, onBack }: Props) {
     missing: items.filter((i) => i.status === "missing").length,
   };
   const openQuestions = questions.filter((q) => !q.resolved && q.text.trim()).length;
+  const nothingFound = result.mode === "full" && counts.confirmed === 0 && counts.unclear === 0;
 
   const tabs: Array<{ id: Tab; label: string }> = [
     { id: "review", label: "Review" },
@@ -65,6 +67,13 @@ export default function ReviewScreen({ result, onBack }: Props) {
           </WarningBox>
         )}
         {result.mode === "full" && result.warnings.map((w) => <WarningBox key={w}>{w}</WarningBox>)}
+        {nothingFound && (
+          <WarningBox>
+            <span className="font-semibold">Nothing specific found. </span>
+            This text does not state any project details we could quote. If it is not a project request, go back and
+            paste the client’s message. If it is, the Questions tab lists what to ask.
+          </WarningBox>
+        )}
       </div>
 
       {result.mode === "full" && (
@@ -125,17 +134,17 @@ export default function ReviewScreen({ result, onBack }: Props) {
             brief={brief}
             original={result.brief}
             onChange={(category: CategoryId, value: string) =>
-              setBrief((prev) => prev.map((f) => (f.category === category ? { ...f, value } : f)))
+              update({ brief: brief.map((f) => (f.category === category ? { ...f, value } : f)) })
             }
-            onReset={() => setBrief(result.brief)}
+            onReset={() => update({ brief: result.brief })}
           />
           <Checklist
             items={checklist}
-            onToggle={(id) => setChecklist((prev) => prev.map((c) => (c.id === id ? { ...c, done: !c.done } : c)))}
-            onEdit={(id, text) => setChecklist((prev) => prev.map((c) => (c.id === id ? { ...c, text } : c)))}
-            onRemove={(id) => setChecklist((prev) => prev.filter((c) => c.id !== id))}
-            onAdd={(text) => setChecklist((prev) => [...prev, { id: newId("check"), text, done: false }])}
-            onReset={() => setChecklist(result.checklist)}
+            onToggle={(id) => update({ checklist: checklist.map((c) => (c.id === id ? { ...c, done: !c.done } : c)) })}
+            onEdit={(id, text) => update({ checklist: checklist.map((c) => (c.id === id ? { ...c, text } : c)) })}
+            onRemove={(id) => update({ checklist: checklist.filter((c) => c.id !== id) })}
+            onAdd={(text) => update({ checklist: [...checklist, { id: newId("check"), text, done: false }] })}
+            onReset={() => update({ checklist: result.checklist })}
           />
         </div>
       )}
@@ -144,13 +153,15 @@ export default function ReviewScreen({ result, onBack }: Props) {
         <div role="tabpanel" id="panel-questions" aria-labelledby="tab-questions" className="mt-6">
           <QuestionList
             questions={questions}
-            onEdit={(id, text) => setQuestions((prev) => prev.map((q) => (q.id === id ? { ...q, text } : q)))}
-            onToggle={(id) => setQuestions((prev) => prev.map((q) => (q.id === id ? { ...q, resolved: !q.resolved } : q)))}
-            onRemove={(id) => setQuestions((prev) => prev.filter((q) => q.id !== id))}
-            onAdd={(text) =>
-              setQuestions((prev) => [...prev, { id: newId("q"), text, priority: null, resolved: false }])
+            onEdit={(id, text) => update({ questions: questions.map((q) => (q.id === id ? { ...q, text } : q)) })}
+            onToggle={(id) =>
+              update({ questions: questions.map((q) => (q.id === id ? { ...q, resolved: !q.resolved } : q)) })
             }
-            onReset={() => setQuestions(toEditableQuestions(result.questions))}
+            onRemove={(id) => update({ questions: questions.filter((q) => q.id !== id) })}
+            onAdd={(text) =>
+              update({ questions: [...questions, { id: newId("q"), text, priority: null, resolved: false }] })
+            }
+            onReset={() => update({ questions: toEditableQuestions(result.questions) })}
           />
         </div>
       )}
