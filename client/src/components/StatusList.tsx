@@ -1,0 +1,105 @@
+import type { ReviewItem } from "../types";
+
+function Quote({ text }: { text: string }) {
+  return (
+    <p className="mt-1 text-sm text-slate-600">
+      Client wrote: <span className="font-medium text-slate-800">“{text}”</span>
+    </p>
+  );
+}
+
+function Heading({
+  icon,
+  label,
+  count,
+  tone,
+}: {
+  icon: string;
+  label: string;
+  count: number;
+  tone: string;
+}) {
+  return (
+    <h4 className={`flex items-center gap-2 text-base font-semibold ${tone}`}>
+      <span aria-hidden="true" className="text-lg">
+        {icon}
+      </span>
+      {label}
+      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">{count}</span>
+    </h4>
+  );
+}
+
+export default function StatusList({ items }: { items: ReviewItem[] }) {
+  const confirmed = items.filter((i) => i.status === "confirmed");
+  const unclear = items.filter((i) => i.status === "unclear");
+  const missing = items.filter((i) => i.status === "missing");
+
+  return (
+    <div className="space-y-6">
+      <section aria-label="Confirmed items">
+        <Heading icon="✓" label="Confirmed" count={confirmed.length} tone="text-green-800" />
+        {confirmed.length === 0 ? (
+          <p className="mt-2 text-sm text-slate-500">Nothing was stated clearly enough to confirm.</p>
+        ) : (
+          <ul className="mt-2 space-y-2">
+            {confirmed.map((i) => (
+              <li key={i.id} className="rounded-lg border border-green-200 bg-green-50 p-3">
+                <p className="font-medium text-slate-900">
+                  {i.label}: <span className="font-normal">{i.value}</span>
+                </p>
+                {i.quote && <Quote text={i.quote} />}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-label="Unclear items">
+        <Heading icon="?" label="Unclear" count={unclear.length} tone="text-amber-800" />
+        {unclear.length === 0 ? (
+          <p className="mt-2 text-sm text-slate-500">No vague wording found.</p>
+        ) : (
+          <ul className="mt-2 space-y-2">
+            {unclear.map((i) => (
+              <li key={i.id} className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+                <p className="font-medium text-slate-900">{i.label}</p>
+                {i.quote && <Quote text={i.quote} />}
+                {i.note && <p className="mt-1 text-sm text-amber-900">{i.note}</p>}
+                {i.downgraded && (
+                  <p className="mt-1 text-xs font-medium text-amber-800">
+                    Downgraded from Confirmed: this wording is too vague to rely on.
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-label="Missing items">
+        <Heading icon="✕" label="Missing" count={missing.length} tone="text-red-800" />
+        {missing.length === 0 ? (
+          <p className="mt-2 text-sm text-slate-500">Every expected decision is at least mentioned.</p>
+        ) : (
+          <>
+            <p className="mt-1 text-sm text-slate-600">
+              The client did not say anything about these. They stay “To be confirmed”.
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {missing.map((i) => (
+                <li
+                  key={i.id}
+                  className="rounded-full border border-red-200 bg-red-50 px-3 py-1 text-sm text-red-900"
+                >
+                  <span aria-hidden="true">✕ </span>
+                  {i.label}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+    </div>
+  );
+}
