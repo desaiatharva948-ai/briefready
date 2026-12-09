@@ -72,7 +72,7 @@ Round 2 already includes basic quote highlighting and the verification stats in 
 - [x] SP4 Zod schema + verifier + tests
 - [x] SP5 merge, brief, checklist, questions
 - [x] SP6 route, limits, retry, fallback
-- [ ] SP7 paste + review screen
+- [x] SP7 paste + review screen
 - [ ] SP8 editing + copy
 - [ ] SP9 states, responsive, drafts
 - [ ] SP10 deployed + smoke test
