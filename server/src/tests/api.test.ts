@@ -85,6 +85,7 @@ describe("POST /api/analyze: success", () => {
       expect(data.questions[0].category).toBe("deadline");
       expect(data.vagueFlags.map((f) => f.term)).toEqual(["modern", "quickly"]);
       expect(data.warnings).toEqual([]);
+      expect(data.rejected).toEqual([]);
 
       // Every quote is an exact slice of the original text.
       for (const item of data.items.filter((i) => i.quote !== null)) {
@@ -105,6 +106,12 @@ describe("POST /api/analyze: success", () => {
       const data = (await res.json()) as AnalyzeResponse;
       expect(data.mode).toBe("full");
       expect(data.verification.removed).toBe(1);
+      expect(data.rejected).toHaveLength(1);
+      expect(data.rejected[0]).toMatchObject({
+        category: "deadline",
+        claimedQuote: "within 2 weeks",
+        reason: "quote_not_found",
+      });
       expect(data.brief.find((b) => b.category === "deadline")?.value).toBeNull();
       expect(data.warnings.join(" ")).toContain("removed");
     });
@@ -122,6 +129,7 @@ describe("POST /api/analyze: fallback", () => {
       expect(data.items.filter((i) => i.status === "unclear")).toHaveLength(2);
       expect(data.items.filter((i) => i.status === "confirmed")).toHaveLength(0);
       expect(data.warnings).toHaveLength(1);
+      expect(data.rejected).toEqual([]);
       expect(data.questions.length).toBeGreaterThan(0);
     });
   });

@@ -21,12 +21,13 @@ async function main() {
   console.log("Raw items from the model:");
   console.log(JSON.stringify(result.items, null, 2), "\n");
 
-  const { items, stats } = verifyItems(text, result.items);
+  const { items, stats, rejected } = verifyItems(text, result.items);
   console.log("After verification:");
   for (const i of items) {
     console.log(`  [${i.status.toUpperCase()}] ${i.category}  quote="${i.quote}"  ${i.note ?? i.value ?? ""}`);
   }
   console.log("\nStats:", stats);
+  console.log("Rejected claims:", rejected.length ? rejected : "none");
 }
 
 main().catch((e) => {

@@ -1,4 +1,10 @@
-import type { AnalyzeResponse, ReviewItem, VagueFlag, VerificationStats } from "../types";
+import type {
+  AnalyzeResponse,
+  RejectedClaim,
+  ReviewItem,
+  VagueFlag,
+  VerificationStats,
+} from "../types";
 import type { LlmProvider } from "../llm/provider";
 import { detectVagueTerms, vagueFlagsToItems } from "./rules";
 import { extractItems } from "./extract";
@@ -19,6 +25,7 @@ function assemble(
   items: ReviewItem[],
   vagueFlags: VagueFlag[],
   verification: VerificationStats,
+  rejected: RejectedClaim[],
   warnings: string[]
 ): AnalyzeResponse {
   return {
@@ -30,7 +37,7 @@ function assemble(
     checklist: buildChecklist(items),
     questions: buildQuestions(items),
     verification,
-    rejected: [], // filled in by I1a
+    rejected,
     warnings,
   };
 }
@@ -57,6 +64,7 @@ export async function analyzeRequest(
       mergeCoverage([], ruleItems),
       vagueFlags,
       ZERO_STATS,
+      [], // no AI claims were made, so nothing was rejected
       [FALLBACK_WARNING]
     );
   };
@@ -67,8 +75,8 @@ export async function analyzeRequest(
   const extracted = await extractItems(provider, requestText, retryDelayMs);
   if (!extracted.ok) return fallback(extracted.error);
 
-  // Step 4b: exact quote verification.
-  const { items: verified, stats } = verifyItems(requestText, extracted.items);
+  // Step 4b: exact quote verification. Rejected claims are kept so the user can see them.
+  const { items: verified, stats, rejected } = verifyItems(requestText, extracted.items);
 
   // Step 5 to 8: merge, brief, checklist, questions.
   const items = mergeCoverage(verified, ruleItems);
@@ -76,7 +84,7 @@ export async function analyzeRequest(
   const warnings: string[] = [];
   if (stats.removed > 0) {
     warnings.push(
-      `${stats.removed} AI-suggested item${stats.removed === 1 ? "" : "s"} removed because the quote was not found in your text.`
+      `${stats.removed} AI-suggested item${stats.removed === 1 ? "" : "s"} removed because the quote could not be verified in your text.`
     );
   }
   if (extracted.invalidCount > 0) {
@@ -85,5 +93,5 @@ export async function analyzeRequest(
     );
   }
 
-  return assemble("full", requestText, items, vagueFlags, stats, warnings);
+  return assemble("full", requestText, items, vagueFlags, stats, rejected, warnings);
 }

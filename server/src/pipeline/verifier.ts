@@ -1,4 +1,4 @@
-import type { ReviewItem, VerificationStats } from "../types";
+import type { RejectedClaim, ReviewItem, VerificationStats } from "../types";
 import type { LlmItem } from "./schema";
 import { getCategory } from "./taxonomy";
 import { detectVagueTerms } from "./rules";
@@ -97,9 +97,16 @@ export function findQuote(
   return { start: hay.start[idx], end: hay.end[idx + needle.length - 1] };
 }
 
+// ---------- Verification ----------
+
 /** Lowercase letter/number tokens of a string (any language). */
 function tokens(s: string): string[] {
   return normalise(s).text.match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+
+function clean(s: string | null | undefined): string | null {
+  const t = (s ?? "").trim();
+  return t ? t : null;
 }
 
 /**
@@ -113,28 +120,33 @@ export function groundValue(value: string | null | undefined, quote: string): st
   return tokens(v).every((t) => allowed.has(t)) ? v : quote;
 }
 
-// ---------- Verification ----------
-
 export interface VerifyResult {
   items: ReviewItem[];
   stats: VerificationStats;
+  /** Claims removed by the verifier. Invariant: rejected.length === stats.removed. */
+  rejected: RejectedClaim[];
 }
 
-function clean(s: string | null | undefined): string | null {
-  const t = (s ?? "").trim();
-  return t ? t : null;
+/** Model output can be arbitrarily long. Keep what we send to the browser short. */
+export const MAX_CLAIM_TEXT = 200;
+
+function shorten(s: string | null): string | null {
+  if (s === null) return null;
+  const chars = Array.from(s);
+  return chars.length > MAX_CLAIM_TEXT ? chars.slice(0, MAX_CLAIM_TEXT - 1).join("") + "\u2026" : s;
 }
 
 /**
  * Verifies LLM items against the original text.
  * - "missing" items from the LLM are ignored (the taxonomy merge decides coverage).
- * - Quote not found: item removed.
+ * - Quote not found, or no quote at all: item removed AND recorded in `rejected` with the reason.
  * - Quote found: quote replaced by the exact slice of the original text.
  * - Confirmed item whose quote is a vague word for the same category: downgraded to unclear.
  */
 export function verifyItems(original: string, llmItems: LlmItem[]): VerifyResult {
   const stats: VerificationStats = { checked: 0, passed: 0, downgraded: 0, removed: 0 };
   const items: ReviewItem[] = [];
+  const rejected: RejectedClaim[] = [];
   let n = 0;
 
   for (const raw of llmItems) {
@@ -146,6 +158,14 @@ export function verifyItems(original: string, llmItems: LlmItem[]): VerifyResult
 
     if (!hit) {
       stats.removed++;
+      rejected.push({
+        id: `rej-${rejected.length + 1}`,
+        category: raw.category,
+        claimedStatus: raw.status,
+        claimedQuote: shorten(claimed),
+        claimedValue: shorten(clean(raw.value)),
+        reason: claimed ? "quote_not_found" : "no_quote",
+      });
       continue;
     }
 
@@ -181,5 +201,5 @@ export function verifyItems(original: string, llmItems: LlmItem[]): VerifyResult
     });
   }
 
-  return { items, stats };
+  return { items, stats, rejected };
 }
