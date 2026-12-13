@@ -1,3 +1,4 @@
+import { THEME_BY_CATEGORY } from "../types";
 import type { ClientQuestion, ReviewItem } from "../types";
 import { CATEGORIES } from "./taxonomy";
 
@@ -43,6 +44,8 @@ export function buildQuestions(items: ReviewItem[], max = MAX_QUESTIONS): Client
         text: unclear ? `You wrote ${joinQuotes(quotes.slice(0, 3))}. ${def.question}` : def.question,
         priority: (unclear ? Math.min(def.priority, 2) : def.priority) as 1 | 2 | 3,
         category: def.id,
+        theme: THEME_BY_CATEGORY[def.id],
+        quotes: unclear ? quotes.slice(0, 3) : [],
       },
       unclear,
       order,

@@ -18,6 +18,7 @@ function mk(p: Partial<ReviewItem> & Pick<ReviewItem, "category" | "status">): R
     note: null,
     source: "llm",
     downgraded: false,
+    downgradeReason: null,
     ...p,
   };
 }

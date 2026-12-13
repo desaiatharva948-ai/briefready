@@ -30,6 +30,7 @@ function assemble(
     checklist: buildChecklist(items),
     questions: buildQuestions(items),
     verification,
+    rejected: [], // filled in by I1a
     warnings,
   };
 }

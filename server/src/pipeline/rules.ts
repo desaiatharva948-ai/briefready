@@ -111,6 +111,7 @@ export function vagueFlagsToItems(matches: VagueMatch[]): ReviewItem[] {
     note: m.note,
     source: "rules" as const,
     downgraded: false,
+    downgradeReason: null,
   }));
 }
 

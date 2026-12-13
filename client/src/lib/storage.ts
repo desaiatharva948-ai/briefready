@@ -15,7 +15,7 @@ export interface Draft {
   edits: Edits | null;
 }
 
-const KEY = "briefready:draft:v1";
+const KEY = "briefready:draft:v2";
 
 /** Starting point for the editable parts of a fresh analysis. */
 export function makeEdits(result: AnalyzeResponse): Edits {
@@ -40,6 +40,7 @@ function isResult(x: unknown): x is AnalyzeResponse {
     Array.isArray(x.checklist) &&
     Array.isArray(x.questions) &&
     Array.isArray(x.warnings) &&
+    Array.isArray(x.rejected) &&
     isObj(x.verification)
   );
 }

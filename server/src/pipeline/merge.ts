@@ -61,6 +61,7 @@ export function mergeCoverage(llmItems: ReviewItem[], ruleItems: ReviewItem[]): 
       note: null,
       source: "taxonomy",
       downgraded: false,
+      downgradeReason: null,
     });
   }
 

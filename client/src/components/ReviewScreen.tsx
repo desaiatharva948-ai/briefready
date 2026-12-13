@@ -159,7 +159,12 @@ export default function ReviewScreen({ result, edits, onEditsChange, onBack }: P
             }
             onRemove={(id) => update({ questions: questions.filter((q) => q.id !== id) })}
             onAdd={(text) =>
-              update({ questions: [...questions, { id: newId("q"), text, priority: null, resolved: false }] })
+              update({
+                questions: [
+                  ...questions,
+                  { id: newId("q"), text, priority: null, category: null, theme: "custom", resolved: false },
+                ],
+              })
             }
             onReset={() => update({ questions: toEditableQuestions(result.questions) })}
           />

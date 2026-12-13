@@ -1,0 +1,15 @@
+{
+  "generatedAt": null,
+  "model": "",
+  "requestCount": 0,
+  "metrics": [
+    { "id": "ai_quote_validity", "label": "AI quote validity", "description": "Share of quotes the AI returned that really appear in the client's text, before our verifier.", "unit": "percent", "before": null, "after": null, "sample": "not measured yet" },
+    { "id": "displayed_quote_validity", "label": "Displayed quote validity", "description": "Share of quotes shown to the user that are exact phrases from the client's text.", "unit": "percent", "before": null, "after": null, "sample": "not measured yet" },
+    { "id": "category_precision", "label": "Category precision", "description": "Of the items marked Confirmed or Unclear, the share that match the expected answer.", "unit": "percent", "before": null, "after": null, "sample": "not measured yet" },
+    { "id": "category_recall", "label": "Category recall", "description": "Of the expected items, the share the tool found.", "unit": "percent", "before": null, "after": null, "sample": "not measured yet" },
+    { "id": "vague_word_recall", "label": "Vague-word detection", "description": "Share of known vague words that were flagged.", "unit": "percent", "before": null, "after": null, "sample": "not measured yet" },
+    { "id": "user_edit_rate", "label": "User-edit rate", "description": "Share of generated fields that testers edited or removed.", "unit": "percent", "before": null, "after": null, "sample": "not measured yet" }
+  ],
+  "fixes": [],
+  "notes": ["Not measured yet."]
+}

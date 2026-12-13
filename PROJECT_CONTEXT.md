@@ -1,79 +1,80 @@
-# PROJECT_CONTEXT: BriefReady (Round 2 build)
+# PROJECT_CONTEXT: BriefReady (Round 3 build)
 
-Paste this at the top of every new Claude chat. Update the STATUS section after each finished piece.
+Paste this at the top of every new Claude chat, with server/src/types.ts. Update STATUS after each finished piece.
 
-## What we are building
-BriefReady turns an unclear client request (e.g. "Build a modern website quickly.") into a verified review.
-User pastes text. An LLM extracts items. OUR CODE verifies every quote against the original text.
-Output: side-by-side review (Confirmed / Unclear / Missing), editable brief (confirmed details only, rest
-"To be confirmed"), checklist, prioritised client questions, copy as Markdown / plain text.
-Core rule: NEVER invent missing requirements. Only verified quotes count as evidence.
+## What this is
+BriefReady turns an unclear client request into a verified review: Confirmed / Unclear / Missing items with
+exact quotes, an editable confirmed-only brief, a checklist and prioritised client questions.
+An LLM (Gemini, model in GEMINI_MODEL) extracts items; OUR CODE verifies every quote. Never invent details.
+Round 2 is done and tagged `round2`. Live app: https://briefready-y3gn.onrender.com
 
-## Constraints
-- 2-day hackathon build. Must-have only. No auth, no database, no integrations.
-- A judge must be able to open one link and use it with no walkthrough.
-- Only external service: Gemini API (free tier). Key stays server-side in .env, never committed.
-- Windows laptops. Node 20/22. TypeScript everywhere.
-- Output code only, complete files, no long explanations.
+## Round 3 goal: score 95+. Judging: completeness 25, three improvements 20, reliability 20, usability 20, docs 15.
+Deliver EXACTLY these three improvements, and finish or declare every loose end.
 
-## Stack
-- Client: React + Vite + TypeScript + Tailwind CSS v4
-- Server: Node + Express (TypeScript, CommonJS), Zod, express-rate-limit, @google/genai, dotenv
-- Tests: Vitest (server)
-- Deploy: one Render web service. Express serves client/dist and /api/*.
-- Dev: client on :5173 proxies /api to server on :3000.
+1. Verified Evidence Upgrade
+   - Click an item -> scroll to and flash its quote. Click highlighted text -> show its item.
+   - "Removed by the verifier" panel: rejected AI claims with reason (quote_not_found, no_quote).
+   - Hedge detection: a Confirmed item whose quote is hedged ("maybe", "not sure", "if possible",
+     "something like") becomes Unclear with downgradeReason "hedged". Approximations like "around 40000" stay Confirmed.
+2. Smarter Prioritised Questions
+   - Questions grouped by theme (scope, timeline, money, content, design, handover) and ranked by impact.
+   - Question text is polite and client-facing, and quotes the client's words.
+   - Message composer: chat or email, friendly or formal, all or top 3. Pure function composeMessage(ComposeInput)
+     in client/src/lib/message.ts. It may use ONLY non-null brief values and open question texts. No network.
+3. Measured Reliability
+   - 25+ anonymised requests with expected answers in eval/. Script runs the real pipeline, paced and cached.
+   - Metrics: AI quote validity (raw), displayed quote validity, category precision and recall, vague-word recall,
+     user-edit rate (from tester sessions). Baseline run BEFORE fixes, run AFTER, log of fixes.
+   - Output: docs/EVALUATION.md and client/public/evaluation.json (type EvaluationSummary). Never fill a number by estimate.
 
-## Pipeline (server/src/pipeline/analyze.ts)
-1. Input length check + rate limit (middleware)
-2. Rules layer: vague terms (modern, simple, ASAP, quickly, clean, user-friendly...), dates, numbers
-3. LLM extraction: strict prompt, JSON only, quote exactly, never infer (Gemini, JSON schema output)
-4. Zod validation of LLM output, then quote verification (normalised substring match;
-   fail = remove or downgrade to unclear; verifier returns offsets in the ORIGINAL text)
-5. Coverage merge: 15-category taxonomy, any skipped category is added as Missing
-6. Brief + checklist + questions generated from CONFIRMED items only
-7. If LLM fails or times out (retry once): rules-only fallback (vague flags + Missing checklist)
+## Hardening and quality (not optional)
+Bad input, empty states, refresh, double-click: nothing breaks or hangs. Accessibility audit, security checks,
+4 to 5 real user testers, end-to-end tests, README that works on a fresh clone.
 
-## 15 taxonomy categories (ids in types.ts)
-goal, audience, deliverable_type, pages_or_screens, features, content_owner, brand_assets,
-platform, deadline, budget, revisions, hosting_domain, maintenance, approver, definition_of_done
-Question priority 1 = deadline, pages_or_screens/features (scope), definition_of_done.
+## Stack (unchanged)
+Client: React + Vite + TypeScript + Tailwind v4. Server: Node + Express (CommonJS, TypeScript), Zod, express-rate-limit,
+@google/genai (loaded with dynamic import). Tests: Vitest on server AND client. One Render service serves both.
 
-## Folder structure
-briefready/
-  README.md, PROJECT_CONTEXT.md, docs/, eval/requests.json
-  server/src/: index.ts, config.ts, types.ts (CONTRACT), routes/analyze.ts, middleware/,
-    pipeline/{analyze,rules,taxonomy,prompt,schema,verifier,merge,brief,questions}.ts,
-    llm/{provider,gemini}.ts, tests/
-  client/src/: App.tsx, types.ts (COPY of server types.ts), lib/{api,highlight,export}.ts,
-    hooks/useDraft.ts, components/{PasteScreen,ReviewScreen,OriginalText,StatusList,
-    BriefEditor,Checklist,QuestionList,States}.tsx
+## Git rules
+- Round 2 is tagged `round2`. Work on branch `round3`. Render deploys from `main`.
+- Ayush merges round3 into main at checkpoints (end of Day 1, then Day 2 before the freeze).
+- Small commits under your own name. Always `git pull --rebase` before `git push`.
+- Only Ruhul or Ayush edits server/src/types.ts. After any change: copy server\src\types.ts client\src\types.ts, tell the team.
+- Everyone builds in their own folders. Ask before editing someone else's files.
 
-## The contract
-The full contract is server/src/types.ts. Paste it into the chat when the task touches the API shape.
-Do not change it without telling the whole team.
+## Commands
+Server: cd server; npm run dev | npm test | npm run build | npm run try
+Client: cd client; npm run dev | npm test | npm run build
+Live check: powershell -ExecutionPolicy Bypass -File .\scripts\smoke.ps1 -Base <url>
 
-## Team ownership
-- Atharva Desai: research, test set, QA, user testing (3+ people), docs
-- Ayush Pawar: backend skeleton, route, validation, rate limit, deployment
-- Sanket Galave: all frontend
-- Ruhul Ameen Khatik: prompt, schema, verifier, taxonomy, fallback, evaluation
+## Owners
+- Ayush: R0 branch and merges, I2b message composer, H1 backend hardening, Q2 security, H3 e2e tests, D1 README, D4 deploy
+- Ruhul: I1a rejected claims, I1b hedge detection, I2a themes and polite questions, I3b/I3c evaluation
+- Sanket: I1c click-to-jump, I1d removed panel, I2c grouped questions and message panel, H2 robustness, Q1 accessibility
+- Atharva: I3a test set, Q3 user testing, D2 docs, D3 Round 3 PDF and demo script, contribution details
 
-## Three named improvements (for README, Round 3 delivery)
-1. Verified Evidence Upgrade (click-to-highlight quotes + failed-verification count)
-2. Smarter Prioritised Questions (grouped, polite, "copy as message to client")
-3. Measured Reliability (20+ request eval, metrics, documented fixes)
-Round 2 already includes basic quote highlighting and the verification stats in the response.
+## Mock data
+client/src/mock/mockResponse.ts exports MOCK_GYM (a full AnalyzeResponse). Build UI against it, then switch to the API.
 
-## STATUS (update this)
-- [x] SP0 repo + stub deployed on Render
-- [x] SP1 types.ts agreed
-- [x] SP2 taxonomy + rules
-- [x] SP3 Gemini wrapper + prompt
-- [x] SP4 Zod schema + verifier + tests
-- [x] SP5 merge, brief, checklist, questions
-- [x] SP6 route, limits, retry, fallback
-- [x] SP7 paste + review screen
-- [x] SP8 editing + copy
-- [x] SP9 states, responsive, drafts
-- [ ] SP10 deployed + smoke test
-- [ ] SP11 user tests + docs
+## STATUS
+- [x] R0 contract, branch, mock
+- [ ] I1a rejected claims (server)
+- [ ] I1b hedge detection (server)
+- [ ] I1c click-to-jump (client)
+- [ ] I1d removed-claims panel (client)
+- [ ] I2a themes + polite questions (server)
+- [ ] I2b message composer + tests (client lib)
+- [ ] I2c grouped questions + message panel (client)
+- [ ] I3a test set (25+)
+- [ ] I3b evaluation script
+- [ ] I3c baseline, fixes, after-run, EVALUATION.md, evaluation.json, in-app summary
+- [ ] H1 backend hardening
+- [ ] H2 frontend robustness
+- [ ] H3 end-to-end tests
+- [ ] Q1 accessibility audit and fixes
+- [ ] Q2 security checks
+- [ ] Q3 user testing (4 to 5 testers) and fixes
+- [ ] D1 README tested on a fresh clone
+- [ ] D2 docs (architecture, evaluation, responsible design, limitations and roadmap)
+- [ ] D3 Round 3 PDF, screenshots, demo script, contribution details
+- [ ] D4 final deploy, smoke test, freeze

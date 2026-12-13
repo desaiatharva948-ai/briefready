@@ -177,6 +177,7 @@ export function verifyItems(original: string, llmItems: LlmItem[]): VerifyResult
       note: status === "unclear" ? note ?? "Needs clarification." : null,
       source: "llm",
       downgraded,
+      downgradeReason: downgraded ? ("vague_word" as const) : null,
     });
   }
 
