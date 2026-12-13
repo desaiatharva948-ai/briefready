@@ -59,7 +59,7 @@ client/src/mock/mockResponse.ts exports MOCK_GYM (a full AnalyzeResponse). Build
 ## STATUS
 - [x] R0 contract, branch, mock
 - [x] I1a rejected claims (server)
-- [ ] I1b hedge detection (server)
+- [x] I1b hedge detection (server)
 - [ ] I1c click-to-jump (client)
 - [ ] I1d removed-claims panel (client)
 - [ ] I2a themes + polite questions (server)
