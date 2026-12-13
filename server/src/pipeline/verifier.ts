@@ -1,7 +1,8 @@
-import type { RejectedClaim, ReviewItem, VerificationStats } from "../types";
+import type { DowngradeReason, RejectedClaim, ReviewItem, VerificationStats } from "../types";
 import type { LlmItem } from "./schema";
 import { getCategory } from "./taxonomy";
 import { detectVagueTerms } from "./rules";
+import { findHedgeFor } from "./hedges";
 
 // ---------- Normalisation with offset mapping ----------
 
@@ -174,14 +175,27 @@ export function verifyItems(original: string, llmItems: LlmItem[]): VerifyResult
     let status: "confirmed" | "unclear" = raw.status;
     let note = clean(raw.note);
     let downgraded = false;
+    let downgradeReason: DowngradeReason | null = null;
 
     if (status === "confirmed") {
       const clash = detectVagueTerms(exact).find((v) => v.category === raw.category);
       if (clash) {
+        // The quote itself is a vague word for this category (for example a deadline of "ASAP").
         status = "unclear";
         downgraded = true;
+        downgradeReason = "vague_word";
         stats.downgraded++;
         note = clash.note;
+      } else {
+        // The client hedged ("maybe", "not sure", "if possible"), so the detail is not firm.
+        const hedge = findHedgeFor(original, hit.start, hit.end);
+        if (hedge) {
+          status = "unclear";
+          downgraded = true;
+          downgradeReason = "hedged";
+          stats.downgraded++;
+          note = `The client sounded unsure ("${original.slice(hedge.start, hedge.end)}"), so this is not firm yet. Ask them to confirm.`;
+        }
       }
     }
 
@@ -197,7 +211,7 @@ export function verifyItems(original: string, llmItems: LlmItem[]): VerifyResult
       note: status === "unclear" ? note ?? "Needs clarification." : null,
       source: "llm",
       downgraded,
-      downgradeReason: downgraded ? ("vague_word" as const) : null,
+      downgradeReason,
     });
   }
 

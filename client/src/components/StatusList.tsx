@@ -68,7 +68,9 @@ export default function StatusList({ items }: { items: ReviewItem[] }) {
                 {i.note && <p className="mt-1 text-sm text-amber-900">{i.note}</p>}
                 {i.downgraded && (
                   <p className="mt-1 text-xs font-medium text-amber-800">
-                    Downgraded from Confirmed: this wording is too vague to rely on.
+                    {i.downgradeReason === "hedged"
+                      ? "Downgraded from Confirmed: the client sounded unsure, so this is not firm yet."
+                      : "Downgraded from Confirmed: this wording is too vague to rely on."}
                   </p>
                 )}
               </li>

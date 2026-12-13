@@ -28,6 +28,8 @@ QUOTE RULES (the most important rules):
 NEVER INFER:
 - Do not assume anything the client did not write. "Website" does not imply pages, features, platform, hosting or a budget.
 - A word like "modern", "clean", "simple", "quickly", "ASAP", "professional", "user-friendly" is always "unclear", never "confirmed".
+- If the client hedges a detail ("maybe", "perhaps", "not sure", "if possible", "something like", "I guess", "ideally"), mark it "unclear", never "confirmed", and say in "note" that the wording is not firm.
+- Approximations such as "around 40000" or "about 5 pages" are still "confirmed", because they give a usable number.
 - A detail is "confirmed" only if it is specific: a number, a date, a named thing, a clear instruction.
 - One item per distinct fact. Do not repeat the same quote for the same category.
 
