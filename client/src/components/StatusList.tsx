@@ -30,10 +30,32 @@ function Heading({
   );
 }
 
-export default function StatusList({ items }: { items: ReviewItem[] }) {
+function ShowInText({ item, onSelect }: { item: ReviewItem; onSelect: (id: string) => void }) {
+  if (!item.quote) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(item.id)}
+      aria-label={`Show “${item.quote}” in the original text`}
+      className="mt-2 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+    >
+      Show in text
+    </button>
+  );
+}
+
+interface Props {
+  items: ReviewItem[];
+  selectedId: string | null;
+  /** Called with the id of the item whose "Show in text" button was pressed. */
+  onSelect: (id: string) => void;
+}
+
+export default function StatusList({ items, selectedId, onSelect }: Props) {
   const confirmed = items.filter((i) => i.status === "confirmed");
   const unclear = items.filter((i) => i.status === "unclear");
   const missing = items.filter((i) => i.status === "missing");
+  const ring = (id: string) => (selectedId === id ? "ring-2 ring-blue-600" : "");
 
   return (
     <div className="space-y-6">
@@ -44,11 +66,17 @@ export default function StatusList({ items }: { items: ReviewItem[] }) {
         ) : (
           <ul className="mt-2 space-y-2">
             {confirmed.map((i) => (
-              <li key={i.id} className="rounded-lg border border-green-200 bg-green-50 p-3">
+              <li
+                key={i.id}
+                id={`item-${i.id}`}
+                aria-current={selectedId === i.id ? "true" : undefined}
+                className={`rounded-lg border border-green-200 bg-green-50 p-3 ${ring(i.id)}`}
+              >
                 <p className="font-medium text-slate-900">
                   {i.label}: <span className="font-normal">{i.value}</span>
                 </p>
                 {i.quote && <Quote text={i.quote} />}
+                <ShowInText item={i} onSelect={onSelect} />
               </li>
             ))}
           </ul>
@@ -62,7 +90,12 @@ export default function StatusList({ items }: { items: ReviewItem[] }) {
         ) : (
           <ul className="mt-2 space-y-2">
             {unclear.map((i) => (
-              <li key={i.id} className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <li
+                key={i.id}
+                id={`item-${i.id}`}
+                aria-current={selectedId === i.id ? "true" : undefined}
+                className={`rounded-lg border border-amber-200 bg-amber-50 p-3 ${ring(i.id)}`}
+              >
                 <p className="font-medium text-slate-900">{i.label}</p>
                 {i.quote && <Quote text={i.quote} />}
                 {i.note && <p className="mt-1 text-sm text-amber-900">{i.note}</p>}
@@ -73,6 +106,7 @@ export default function StatusList({ items }: { items: ReviewItem[] }) {
                       : "Downgraded from Confirmed: this wording is too vague to rely on."}
                   </p>
                 )}
+                <ShowInText item={i} onSelect={onSelect} />
               </li>
             ))}
           </ul>

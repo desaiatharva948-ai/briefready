@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { AnalyzeResponse, CategoryId } from "../types";
 import { fullText, newId, toEditableQuestions } from "../lib/export";
+import { jumpToItem } from "../lib/jump";
+import type { JumpTarget } from "../lib/jump";
 import type { Edits } from "../lib/storage";
 import OriginalText from "./OriginalText";
 import StatusList from "./StatusList";
@@ -23,6 +25,25 @@ export default function ReviewScreen({ result, edits, onEditsChange, onBack }: P
   const { items, verification } = result;
   const { brief, checklist, questions } = edits;
   const [tab, setTab] = useState<Tab>("review");
+
+  // Which item is selected, and where the page should jump to. `nonce` makes a repeat click jump again.
+  const [selection, setSelection] = useState<{ id: string; target: JumpTarget; nonce: number } | null>(null);
+  const select = (id: string, target: JumpTarget) =>
+    setSelection((prev) => ({ id, target, nonce: (prev?.nonce ?? 0) + 1 }));
+
+  useEffect(() => {
+    if (selection) jumpToItem(selection.id, selection.target);
+  }, [selection]);
+
+  // Escape clears the selection.
+  useEffect(() => {
+    if (!selection) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelection(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selection]);
 
   const update = (patch: Partial<Edits>) => onEditsChange({ ...edits, ...patch });
 
@@ -94,7 +115,10 @@ export default function ReviewScreen({ result, edits, onEditsChange, onBack }: P
               id={`tab-${t.id}`}
               aria-selected={tab === t.id}
               aria-controls={`panel-${t.id}`}
-              onClick={() => setTab(t.id)}
+              onClick={() => {
+                setTab(t.id);
+                setSelection(null);
+              }}
               className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-semibold ${
                 tab === t.id
                   ? "border-blue-600 text-blue-700"
@@ -114,11 +138,21 @@ export default function ReviewScreen({ result, edits, onEditsChange, onBack }: P
       {tab === "review" && (
         <div role="tabpanel" id="panel-review" aria-labelledby="tab-review" className="mt-6 grid gap-6 lg:grid-cols-2">
           <div className="lg:sticky lg:top-4 lg:self-start">
-            <OriginalText text={result.originalText} items={items} />
+            <OriginalText
+              text={result.originalText}
+              items={items}
+              selectedId={selection?.id ?? null}
+              onSelect={(id) => select(id, "card")}
+              onClear={() => setSelection(null)}
+            />
           </div>
           <div>
             <h3 className="mb-3 text-lg font-semibold text-slate-900">What the request says</h3>
-            <StatusList items={items} />
+            <StatusList
+              items={items}
+              selectedId={selection?.id ?? null}
+              onSelect={(id) => select(id, "text")}
+            />
           </div>
         </div>
       )}
