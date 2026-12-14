@@ -114,7 +114,7 @@ const questions: ClientQuestion[] = [
     1,
     "deadline",
     1,
-    'You mentioned "Maybe launch before 1 March, not sure". Could you confirm the exact date you need this by?',
+    'You mentioned "Maybe launch before 1 March, not sure", but it sounded like you are not sure yet. Could you tell me the exact date you need this by?',
     ["Maybe launch before 1 March, not sure"]
   ),
   q(2, "pages_or_screens", 1, "Roughly how many screens do you need, and what should each one contain?"),

@@ -61,7 +61,7 @@ client/src/mock/mockResponse.ts exports MOCK_GYM (a full AnalyzeResponse). Build
 - [x] I1a rejected claims (server)
 - [x] I1b hedge detection (server)
 - [x] I1c click-to-jump (client)
-- [ ] I1d removed-claims panel (client)
+- [x] I1d removed-claims panel (client)
 - [ ] I2a themes + polite questions (server)
 - [ ] I2b message composer + tests (client lib)
 - [ ] I2c grouped questions + message panel (client)
