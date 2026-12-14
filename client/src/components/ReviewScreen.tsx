@@ -10,6 +10,9 @@ import VerifierPanel from "./VerifierPanel";
 import BriefEditor from "./BriefEditor";
 import Checklist from "./Checklist";
 import QuestionList from "./QuestionList";
+import MessagePanel from "./MessagePanel";
+import { DEFAULT_MESSAGE_OPTIONS } from "../types";
+import type { MessageOptions } from "../types";
 import CopyButton from "./CopyButton";
 import { WarningBox } from "./States";
 
@@ -26,6 +29,7 @@ export default function ReviewScreen({ result, edits, onEditsChange, onBack }: P
   const { items } = result;
   const { brief, checklist, questions } = edits;
   const [tab, setTab] = useState<Tab>("review");
+  const [messageOptions, setMessageOptions] = useState<MessageOptions>(DEFAULT_MESSAGE_OPTIONS);
 
   // Which item is selected, and where the page should jump to. `nonce` makes a repeat click jump again.
   const [selection, setSelection] = useState<{ id: string; target: JumpTarget; nonce: number } | null>(null);
@@ -197,6 +201,17 @@ export default function ReviewScreen({ result, edits, onEditsChange, onBack }: P
               })
             }
             onReset={() => update({ questions: toEditableQuestions(result.questions) })}
+            aside={
+              <MessagePanel
+                questions={questions}
+                brief={brief}
+                options={messageOptions}
+                onOptionsChange={setMessageOptions}
+                onMarkAsked={(ids) =>
+                  update({ questions: questions.map((q) => (ids.includes(q.id) ? { ...q, resolved: true } : q)) })
+                }
+              />
+            }
           />
         </div>
       )}

@@ -63,8 +63,8 @@ client/src/mock/mockResponse.ts exports MOCK_GYM (a full AnalyzeResponse). Build
 - [x] I1c click-to-jump (client)
 - [x] I1d removed-claims panel (client)
 - [x] I2a themes + polite questions (server)
-- [ ] I2b message composer + tests (client lib)
-- [ ] I2c grouped questions + message panel (client)
+- [x] I2b message composer + tests (client lib)
+- [x] I2c grouped questions + message panel (client)
 - [ ] I3a test set (25+)
 - [ ] I3b evaluation script
 - [ ] I3c baseline, fixes, after-run, EVALUATION.md, evaluation.json, in-app summary
