@@ -6,6 +6,7 @@ import type { JumpTarget } from "../lib/jump";
 import type { Edits } from "../lib/storage";
 import OriginalText from "./OriginalText";
 import StatusList from "./StatusList";
+import VerifierPanel from "./VerifierPanel";
 import BriefEditor from "./BriefEditor";
 import Checklist from "./Checklist";
 import QuestionList from "./QuestionList";
@@ -22,7 +23,7 @@ interface Props {
 type Tab = "review" | "brief" | "questions";
 
 export default function ReviewScreen({ result, edits, onEditsChange, onBack }: Props) {
-  const { items, verification } = result;
+  const { items } = result;
   const { brief, checklist, questions } = edits;
   const [tab, setTab] = useState<Tab>("review");
 
@@ -97,14 +98,6 @@ export default function ReviewScreen({ result, edits, onEditsChange, onBack }: P
         )}
       </div>
 
-      {result.mode === "full" && (
-        <p className="mt-3 text-sm text-slate-600">
-          Quote check: {verification.passed} of {verification.checked} AI quotes found in the original text
-          {verification.removed > 0 ? `, ${verification.removed} removed` : ""}
-          {verification.downgraded > 0 ? `, ${verification.downgraded} downgraded to Unclear` : ""}.
-        </p>
-      )}
-
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200">
         <div role="tablist" aria-label="Sections" className="-mb-px flex overflow-x-auto">
           {tabs.map((t) => (
@@ -137,6 +130,9 @@ export default function ReviewScreen({ result, edits, onEditsChange, onBack }: P
 
       {tab === "review" && (
         <div role="tabpanel" id="panel-review" aria-labelledby="tab-review" className="mt-6 grid gap-6 lg:grid-cols-2">
+          <div className="lg:col-span-2">
+            <VerifierPanel result={result} onShowInText={(id) => select(id, "text")} />
+          </div>
           <div className="lg:sticky lg:top-4 lg:self-start">
             <OriginalText
               text={result.originalText}
