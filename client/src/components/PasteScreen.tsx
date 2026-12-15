@@ -54,6 +54,9 @@ export default function PasteScreen({
           <p className="mt-1 text-slate-600">
             We show what is confirmed, what is unclear and what is missing, using only the client’s own words.
           </p>
+          <p className="mt-1 text-sm font-medium text-green-800">
+            No account or login needed. Paste a request, or click an example below.
+          </p>
         </div>
         {onBackToReview && (
           <button

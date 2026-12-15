@@ -1,7 +1,5 @@
 # PROJECT_CONTEXT: BriefReady (Round 3 build)
 
-Paste this at the top of every new Claude chat, with server/src/types.ts. Update STATUS after each finished piece.
-
 ## What this is
 BriefReady turns an unclear client request into a verified review: Confirmed / Unclear / Missing items with
 exact quotes, an editable confirmed-only brief, a checklist and prioritised client questions.
