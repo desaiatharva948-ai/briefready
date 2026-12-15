@@ -9,7 +9,9 @@
     "start": "node dist/index.js",
     "test": "vitest run src/tests",
     "try": "tsx src/scripts/try-llm.ts",
-    "eval:check": "tsx src/scripts/check-evalset.ts"
+    "eval:check": "tsx src/scripts/check-evalset.ts",
+    "eval:run": "tsx src/scripts/run-eval.ts",
+    "eval:report": "tsx src/scripts/make-report.ts"
   },
   "keywords": [],
   "author": "",

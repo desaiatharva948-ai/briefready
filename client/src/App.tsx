@@ -1,3 +1,4 @@
+import { EvaluationSection } from "./components/EvaluationPanel";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { analyze, ApiRequestError } from "./lib/api";
 import { clearDraft, loadDraft, makeEdits } from "./lib/storage";
@@ -102,6 +103,9 @@ export default function App() {
           />
         )}
       </main>
+      <div className="mx-auto w-full max-w-6xl px-4 pb-6">
+        <EvaluationSection />
+      </div>
 
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-sm text-slate-600">

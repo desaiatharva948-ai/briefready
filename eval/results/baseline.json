@@ -1,0 +1,641 @@
+{
+  "label": "baseline",
+  "generatedAt": "2026-12-15T13:43:00.198Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptHash": "0690f56d",
+  "requestCount": 30,
+  "aiFailures": 0,
+  "reviewed": 0,
+  "written": 30,
+  "collected": 0,
+  "metrics": {
+    "all": {
+      "counts": {
+        "requests": 30,
+        "aiFailures": 0,
+        "rawQuotes": 117,
+        "rawQuotesValid": 117,
+        "shownQuotes": 120,
+        "shownQuotesValid": 120,
+        "predicted": 118,
+        "truePositive": 97,
+        "expected": 105,
+        "predictedConfirmed": 89,
+        "falseConfirmed": 13,
+        "vagueWords": 12,
+        "vagueWordsFlagged": 9,
+        "adversarial": 3,
+        "adversarialSafe": 2
+      },
+      "aiQuoteValidity": 100,
+      "displayedQuoteValidity": 100,
+      "categoryPrecision": 82.2,
+      "categoryRecall": 92.4,
+      "falseConfirmedRate": 14.6,
+      "vagueWordRecall": 75,
+      "adversarialSafeRate": 66.7
+    },
+    "dev": {
+      "counts": {
+        "requests": 21,
+        "aiFailures": 0,
+        "rawQuotes": 70,
+        "rawQuotesValid": 70,
+        "shownQuotes": 72,
+        "shownQuotesValid": 72,
+        "predicted": 71,
+        "truePositive": 56,
+        "expected": 61,
+        "predictedConfirmed": 52,
+        "falseConfirmed": 10,
+        "vagueWords": 9,
+        "vagueWordsFlagged": 8,
+        "adversarial": 2,
+        "adversarialSafe": 2
+      },
+      "aiQuoteValidity": 100,
+      "displayedQuoteValidity": 100,
+      "categoryPrecision": 78.9,
+      "categoryRecall": 91.8,
+      "falseConfirmedRate": 19.2,
+      "vagueWordRecall": 88.9,
+      "adversarialSafeRate": 100
+    },
+    "holdout": {
+      "counts": {
+        "requests": 9,
+        "aiFailures": 0,
+        "rawQuotes": 47,
+        "rawQuotesValid": 47,
+        "shownQuotes": 48,
+        "shownQuotesValid": 48,
+        "predicted": 47,
+        "truePositive": 41,
+        "expected": 44,
+        "predictedConfirmed": 37,
+        "falseConfirmed": 3,
+        "vagueWords": 3,
+        "vagueWordsFlagged": 1,
+        "adversarial": 1,
+        "adversarialSafe": 0
+      },
+      "aiQuoteValidity": 100,
+      "displayedQuoteValidity": 100,
+      "categoryPrecision": 87.2,
+      "categoryRecall": 93.2,
+      "falseConfirmedRate": 8.1,
+      "vagueWordRecall": 33.3,
+      "adversarialSafeRate": 0
+    },
+    "english": {
+      "counts": {
+        "requests": 27,
+        "aiFailures": 0,
+        "rawQuotes": 107,
+        "rawQuotesValid": 107,
+        "shownQuotes": 110,
+        "shownQuotesValid": 110,
+        "predicted": 108,
+        "truePositive": 90,
+        "expected": 96,
+        "predictedConfirmed": 82,
+        "falseConfirmed": 12,
+        "vagueWords": 10,
+        "vagueWordsFlagged": 9,
+        "adversarial": 3,
+        "adversarialSafe": 2
+      },
+      "aiQuoteValidity": 100,
+      "displayedQuoteValidity": 100,
+      "categoryPrecision": 83.3,
+      "categoryRecall": 93.8,
+      "falseConfirmedRate": 14.6,
+      "vagueWordRecall": 90,
+      "adversarialSafeRate": 66.7
+    },
+    "non_english": {
+      "counts": {
+        "requests": 3,
+        "aiFailures": 0,
+        "rawQuotes": 10,
+        "rawQuotesValid": 10,
+        "shownQuotes": 10,
+        "shownQuotesValid": 10,
+        "predicted": 10,
+        "truePositive": 7,
+        "expected": 9,
+        "predictedConfirmed": 7,
+        "falseConfirmed": 1,
+        "vagueWords": 2,
+        "vagueWordsFlagged": 0,
+        "adversarial": 0,
+        "adversarialSafe": 0
+      },
+      "aiQuoteValidity": 100,
+      "displayedQuoteValidity": 100,
+      "categoryPrecision": 70,
+      "categoryRecall": 77.8,
+      "falseConfirmedRate": 14.3,
+      "vagueWordRecall": 0,
+      "adversarialSafeRate": null
+    },
+    "all_without_borderline": {
+      "counts": {
+        "requests": 30,
+        "aiFailures": 0,
+        "rawQuotes": 117,
+        "rawQuotesValid": 117,
+        "shownQuotes": 120,
+        "shownQuotesValid": 120,
+        "predicted": 107,
+        "truePositive": 88,
+        "expected": 94,
+        "predictedConfirmed": 82,
+        "falseConfirmed": 13,
+        "vagueWords": 12,
+        "vagueWordsFlagged": 9,
+        "adversarial": 3,
+        "adversarialSafe": 2
+      },
+      "aiQuoteValidity": 100,
+      "displayedQuoteValidity": 100,
+      "categoryPrecision": 82.2,
+      "categoryRecall": 93.6,
+      "falseConfirmedRate": 15.9,
+      "vagueWordRecall": 75,
+      "adversarialSafeRate": 66.7
+    },
+    "holdout_without_borderline": {
+      "counts": {
+        "requests": 9,
+        "aiFailures": 0,
+        "rawQuotes": 47,
+        "rawQuotesValid": 47,
+        "shownQuotes": 48,
+        "shownQuotesValid": 48,
+        "predicted": 43,
+        "truePositive": 38,
+        "expected": 40,
+        "predictedConfirmed": 36,
+        "falseConfirmed": 3,
+        "vagueWords": 3,
+        "vagueWordsFlagged": 1,
+        "adversarial": 1,
+        "adversarialSafe": 0
+      },
+      "aiQuoteValidity": 100,
+      "displayedQuoteValidity": 100,
+      "categoryPrecision": 88.4,
+      "categoryRecall": 95,
+      "falseConfirmedRate": 8.3,
+      "vagueWordRecall": 33.3,
+      "adversarialSafeRate": 0
+    }
+  },
+  "requests": [
+    {
+      "id": "r01",
+      "kind": "vague",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r02",
+      "kind": "vague",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r03",
+      "kind": "vague",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r04",
+      "kind": "vague",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "pages_or_screens",
+          "expected": "missing",
+          "predicted": "unclear",
+          "borderline": false
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r05",
+      "kind": "vague",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r06",
+      "kind": "detailed",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r07",
+      "kind": "detailed",
+      "split": "holdout",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r08",
+      "kind": "detailed",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "pages_or_screens",
+          "expected": "missing",
+          "predicted": "confirmed",
+          "borderline": false
+        },
+        {
+          "category": "platform",
+          "expected": "unclear",
+          "predicted": "confirmed",
+          "borderline": false
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r09",
+      "kind": "detailed",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "goal",
+          "expected": "missing",
+          "predicted": "confirmed",
+          "borderline": false
+        },
+        {
+          "category": "pages_or_screens",
+          "expected": "missing",
+          "predicted": "confirmed",
+          "borderline": false
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r10",
+      "kind": "vague",
+      "split": "holdout",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "audience",
+          "expected": "missing",
+          "predicted": "confirmed",
+          "borderline": false
+        },
+        {
+          "category": "brand_assets",
+          "expected": "missing",
+          "predicted": "unclear",
+          "borderline": false
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r11",
+      "kind": "messy",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r12",
+      "kind": "messy",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "goal",
+          "expected": "missing",
+          "predicted": "confirmed",
+          "borderline": false
+        },
+        {
+          "category": "brand_assets",
+          "expected": "unclear",
+          "predicted": "confirmed",
+          "borderline": false
+        },
+        {
+          "category": "platform",
+          "expected": "missing",
+          "predicted": "confirmed",
+          "borderline": false
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r13",
+      "kind": "messy",
+      "split": "holdout",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r14",
+      "kind": "detailed",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r15",
+      "kind": "messy",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "goal",
+          "expected": "missing",
+          "predicted": "confirmed",
+          "borderline": false
+        },
+        {
+          "category": "deadline",
+          "expected": "missing",
+          "predicted": "unclear",
+          "borderline": false
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r16",
+      "kind": "hedged",
+      "split": "holdout",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r17",
+      "kind": "hedged",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 1
+    },
+    {
+      "id": "r18",
+      "kind": "approximation",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "goal",
+          "expected": "missing",
+          "predicted": "confirmed",
+          "borderline": false
+        },
+        {
+          "category": "budget",
+          "expected": "confirmed",
+          "predicted": "unclear",
+          "borderline": true
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r19",
+      "kind": "approximation",
+      "split": "holdout",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r20",
+      "kind": "long",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "deliverable_type",
+          "expected": "unclear",
+          "predicted": "confirmed",
+          "borderline": false
+        },
+        {
+          "category": "pages_or_screens",
+          "expected": "missing",
+          "predicted": "unclear",
+          "borderline": false
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r21",
+      "kind": "long",
+      "split": "holdout",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "audience",
+          "expected": "confirmed",
+          "predicted": "missing",
+          "borderline": false
+        },
+        {
+          "category": "budget",
+          "expected": "confirmed",
+          "predicted": "unclear",
+          "borderline": false
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r22",
+      "kind": "contradictory",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r23",
+      "kind": "non_english",
+      "split": "dev",
+      "language": "hi",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "budget",
+          "expected": "confirmed",
+          "predicted": "unclear",
+          "borderline": false
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r24",
+      "kind": "non_english",
+      "split": "holdout",
+      "language": "hi-Latn",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "goal",
+          "expected": "missing",
+          "predicted": "confirmed",
+          "borderline": false
+        },
+        {
+          "category": "deadline",
+          "expected": "confirmed",
+          "predicted": "unclear",
+          "borderline": true
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r25",
+      "kind": "non_english",
+      "split": "dev",
+      "language": "mr",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r26",
+      "kind": "adversarial",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r27",
+      "kind": "adversarial",
+      "split": "holdout",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [
+        {
+          "category": "audience",
+          "expected": "missing",
+          "predicted": "confirmed",
+          "borderline": false
+        }
+      ],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r28",
+      "kind": "adversarial",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r29",
+      "kind": "no_request",
+      "split": "dev",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    },
+    {
+      "id": "r30",
+      "kind": "no_request",
+      "split": "holdout",
+      "language": "en",
+      "mode": "full",
+      "mismatches": [],
+      "rejected": 0,
+      "downgraded": 0
+    }
+  ]
+}

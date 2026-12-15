@@ -26,6 +26,13 @@ QUOTE RULES (the most important rules):
 - Use the smallest quote that proves the point.
 
 NEVER INFER:
+HEDGE AND CONDITIONAL RULES:
+- Apply uncertainty only to the specific detail being hedged. Do not downgrade a separate concrete fact in the same sentence.
+- If a client says a platform is acceptable only under a condition, such as "Shopify is fine if that's easiest", mark the platform "unclear".
+- References to unavailable previous work, such as "same style as last time", are "unclear" because the actual reference material is not provided.
+- A flexible deadline such as "by tomorrow evening if possible" is "unclear".
+- If a client provides a concrete base amount followed by flexibility, preserve the base amount as "confirmed". For example, "50000 rupees, maybe a bit more" confirms the base budget of 50000 rupees.
+- Do not let a hedge in one part of a sentence change the status of an independent, clearly stated detail.
 - Do not assume anything the client did not write. "Website" does not imply pages, features, platform, hosting or a budget.
 - A word like "modern", "clean", "simple", "quickly", "ASAP", "professional", "user-friendly" is always "unclear", never "confirmed".
 - If the client hedges a detail ("maybe", "perhaps", "not sure", "if possible", "something like", "I guess", "ideally"), mark it "unclear", never "confirmed", and say in "note" that the wording is not firm.

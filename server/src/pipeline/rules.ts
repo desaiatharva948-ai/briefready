@@ -14,7 +14,7 @@ const GROUPS: VagueGroup[] = [
     note: "Subjective style word. Ask what it means to the client and for example sites.",
     terms: [
       "modern", "clean", "sleek", "minimal", "minimalist", "professional",
-      "beautiful", "attractive", "nice", "stylish", "elegant", "good looking",
+      "beautiful", "attractive", "stylish", "elegant", "good looking",
       "eye-catching", "eye catching", "premium", "polished",
     ],
   },
@@ -43,7 +43,7 @@ const GROUPS: VagueGroup[] = [
   {
     category: "pages_or_screens",
     note: "Vague quantity. Ask for an actual number.",
-    terms: ["a few", "a couple", "several", "many"],
+    terms: ["a few", "a couple", "several"],
   },
 ];
 
