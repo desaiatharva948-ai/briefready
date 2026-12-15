@@ -1,130 +1,337 @@
 # BriefReady
 
-**Turn unclear project requests into clear, actionable briefs.**
+**Turn unclear project requests into clear, evidence-backed, actionable briefs.**
 
-Team **Stark Industries 2.0** · Hackathon Round 2: The Build
+Team **Stark Industries 2.0** · Hackathon Round 3: The Build
 
-- **Live app:** [PASTE YOUR RENDER LINK HERE]
-- **Repository:** [PASTE YOUR GITHUB LINK HERE]
+- **Live app:** https://briefready-y3gn.onrender.com
+- **Repository:** https://github.com/desaiatharva948-ai/briefready
 
-> The first load can take up to a minute because the free hosting tier sleeps when idle. Please wait for it, then it is fast.
+> The first load can take up to a minute because the free hosting tier sleeps when idle. Please wait for it; subsequent requests should be faster.
 
 ## Try it in 30 seconds
 
-1. Open the live link.
+1. Open the live application.
 2. Click the **Website** example, then **Analyse request**.
-3. In **Review**, the original text appears beside Confirmed, Unclear and Missing items, with the client's exact words highlighted.
-4. Open **Brief and checklist** to see the editable brief: only confirmed details are filled in, everything else says "To be confirmed".
-5. Open **Questions** for a prioritised list to send to the client, then use any **Copy** button.
+3. In **Review**, inspect Confirmed, Unclear and Missing items alongside the original client text.
+4. Click an evidence quote to jump to its location in the original request.
+5. Expand the verification details to inspect rejected or downgraded claims.
+6. Open **Brief and checklist** to see the editable brief. Only verified, confirmed details are filled in; everything else says "To be confirmed".
+7. Open **Questions** to see prioritised, grouped and politely worded questions.
+8. Use **Copy as message to client** to prepare a complete client-facing message.
 
-No account, no setup, no walkthrough needed.
+No account, setup or walkthrough needed.
 
 ## The problem
 
-A client writes "Build a modern website quickly." That sentence leaves out the pages, features, content, deadline and what "done" means. The builder guesses, and the gap shows up after work has been done.
+A client writes:
 
-BriefReady does **not** fill the gaps with plausible guesses. It shows what the client actually said, what is vague, and what is missing.
+"Build a modern website quickly."
 
-## How it works
+But that sentence leaves important decisions unanswered:
 
-1. **Rules layer.** Finds vague words ("modern", "quickly", "ASAP", "simple") with no AI involved.
-2. **AI extraction.** Gemini returns structured JSON: items, each with a category, a status and a quote.
-3. **Schema validation.** Zod checks the shape of the AI output. Invalid items are dropped.
-4. **Quote verification (the key feature).** Our code checks that every quote really appears in the pasted text. Invented quotes are removed. A "Confirmed" item whose quote is just a vague word is downgraded to Unclear.
-5. **Coverage merge.** 15 expected decisions (goal, audience, pages, deadline, budget, definition of done and so on) are always checked. Anything not mentioned becomes **Missing**.
-6. **Confirmed-only output.** The brief, checklist and questions are built only from verified, confirmed details.
-7. **Fallback.** If the AI fails, times out, or has no key, the rules layer still returns vague-word flags and the Missing checklist.
+- What is the website's goal?
+- Who is the target audience?
+- Which pages and features are required?
+- What is the budget?
+- What is the deadline?
+- What does successful completion look like?
 
-Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+When developers guess these details, misunderstandings appear later, causing rework, delays and unnecessary costs.
 
-## What works in Round 2
+BriefReady solves this problem by turning unclear project requests into structured, evidence-backed requirements.
 
-| Plan item | Status |
+**Our core principle: Never turn an assumption into a confirmed requirement.**
+
+## How BriefReady works
+
+1. **Rules layer:** Detects vague language such as "modern", "quickly", "ASAP" and "simple" without requiring AI.
+
+2. **AI extraction:** Google Gemini analyses the request and returns structured JSON containing requirement categories, statuses and exact supporting quotes.
+
+3. **Schema validation:** Zod validates the AI response. Invalid items are rejected.
+
+4. **Evidence verification:** Our verification pipeline checks whether every supporting quote actually exists in the original client request. Invented quotes are rejected, unsupported claims are downgraded, and vague evidence cannot establish a confirmed requirement.
+
+5. **Coverage merge:** A fixed taxonomy of 15 expected project decisions checks what has been addressed and identifies missing information.
+
+6. **Confirmed-only output:** The brief, checklist and client questions are generated using verified, confirmed information rather than assumptions.
+
+7. **Fallback:** If AI is unavailable, times out or fails, the rules-only pipeline still identifies vague language and missing decisions.
+
+## Round 3: What we've improved
+
+Round 3 builds on our Round 2 foundation with three major improvements.
+
+### 1. Verified Evidence Upgrade
+
+**Goal:** Make every requirement traceable to the client's original words.
+
+Improvements:
+- Click-to-highlight evidence: clicking a requirement takes the user directly to its supporting text.
+- Rejected claims panel: inspect claims that failed verification.
+- Downgraded claims: identify requirements that were marked Confirmed by AI but lacked sufficiently strong evidence.
+- Improved evidence verification and claim handling.
+- Original text remains the source of truth.
+
+The system does not simply trust the AI response. It independently verifies the evidence before using a claim.
+
+### 2. Smarter Prioritised Questions
+
+**Goal:** Make it easier to get the right answers from clients.
+
+Improvements:
+- Questions grouped by project decision areas.
+- Impact-based prioritisation.
+- Deadline, scope and definition-of-done questions receive particular attention.
+- Polite, professional, client-facing wording.
+- Questions use relevant context from the client's original request.
+- Question composer for preparing a complete message.
+- One-click copying of the message to send to the client.
+
+Instead of presenting developers with a long list of disconnected questions, BriefReady helps them communicate professionally and efficiently.
+
+### 3. Measured Reliability
+
+**Goal:** Evaluate how reliably BriefReady extracts requirements instead of relying on demonstrations alone.
+
+Improvements:
+- A 30-request evaluation dataset.
+- Automated evaluation harness.
+- Baseline evaluation results.
+- Evaluation report and reliability summary in the application.
+- Tracking of fixes and evaluation runs.
+- Separate development and holdout results.
+
+**Baseline evaluation snapshot**
+
+The initial 30-request baseline produced the following results:
+
+| Metric | Baseline |
+|---|---:|
+| Evidence precision | 80.6% |
+| Evidence recall | 75.2% |
+| Wrongly confirmed rate | 16.4% |
+| Real AI calls | 37 |
+| Cached calls | 3 |
+
+Split-level baseline:
+
+| Dataset | Precision | Recall | Wrongly confirmed |
+|---|---:|---:|---:|
+| Development | 78.9% | 91.8% | 19.2% |
+| Holdout | 85.2% | 52.3% | 9.5% |
+
+These are baseline measurements, not final post-improvement scores. We distinguish initial performance from results obtained after fixes rather than presenting unverified improvements as achievements.
+
+## What works in Round 3
+
+| Feature | Status |
 |---|---|
-| Paste input beside the review | Done |
-| Confirmed / Unclear / Missing with icon + text labels | Done |
-| Quote verification in code, with highlighting in the original text | Done |
-| Vague-term detector | Done |
+| Original request alongside the review | Done |
+| Confirmed / Unclear / Missing classification | Done |
+| Exact evidence quote verification | Done |
+| Click-to-highlight evidence interaction | Done |
+| Rejected claims panel | Done |
+| Downgraded claims detection | Done |
+| Vague-term detection | Done |
 | Fixed 15-category missing-decision taxonomy | Done |
-| Editable brief and checklist (confirmed only) | Done |
+| Editable confirmed-only brief | Done |
+| Editable checklist | Done |
 | Prioritised client questions | Done |
-| Edit and copy (Markdown and plain text) | Done |
+| Grouped questions | Done |
+| Polite client-facing question wording | Done |
+| Question composer | Done |
+| Copy as message to client | Done |
 | Rules-only fallback | Done |
-| Loading, error and empty states, responsive layout | Done |
-| Draft saved in the browser only | Done |
+| 30-request evaluation dataset | Done |
+| Evaluation harness and baseline report | Done |
+| In-app reliability summary | Done |
+| Automated frontend and backend tests | Done |
+| Responsive interface and application states | Done |
+| Browser-only draft storage | Done |
 
-## The three named improvements
+## Testing
 
-These are our named improvements from Round 1. Round 3 delivers them in full. Here is exactly where each stands today.
+We use Vitest for automated testing.
 
-| # | Improvement | Started in Round 2 | Still to do in Round 3 |
-|---|---|---|---|
-| 1 | **Verified Evidence Upgrade** | Quotes are highlighted in the original text, and a summary line shows how many AI quotes passed, were removed or were downgraded | Click-to-highlight interaction, and a per-item view of what failed verification |
-| 2 | **Smarter Prioritised Questions** | Questions are ranked by impact (deadline, scope, definition of done first) and quote the client's own words back | Grouping, polite client-facing wording, one-click "copy as message to client" |
-| 3 | **Measured Reliability** | Automated tests for the rules, verifier, pipeline and API, including a test where the AI invents a quote and the verifier removes it | A 20+ request evaluation set, the four metrics from our plan, and a log of fixes |
+Latest confirmed test results:
 
-No evaluation numbers are claimed yet.
+| Area | Result |
+|---|---|
+| Frontend | 80/80 tests passed |
+| Backend | 210/210 tests passed |
+| Frontend production build | Successful |
+| Backend TypeScript build | Successful |
+
+The tests cover important functionality, including:
+- Evidence verification.
+- Rejected and downgraded claims.
+- Vague-term detection.
+- Requirement extraction.
+- Missing-decision coverage.
+- Question prioritisation.
+- API behaviour.
+- Rules-only fallback.
+- Evaluation functionality.
+
+Tests use a fake AI provider where appropriate, so automated tests do not require a live Gemini API key or internet access.
 
 ## Tech stack
 
-React, Vite, TypeScript and Tailwind CSS on the front end. Node.js, Express, TypeScript and Zod on the back end. Google Gemini for AI. Vitest for tests. One Render web service serves both. Full list with versions and disclosures: [docs/AI_AND_LIBRARIES.md](docs/AI_AND_LIBRARIES.md).
+**Frontend**
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+
+**Backend**
+- Node.js
+- Express
+- TypeScript
+- Zod
+
+**AI**
+- Google Gemini (`gemini-2.5-flash`)
+
+**Testing and evaluation**
+- Vitest
+- Automated evaluation harness
+- Evidence verification tests
+
+**Deployment**
+- Render
+
+One Render web service serves the application.
+
+Full technical details and disclosures: `docs/AI_AND_LIBRARIES.md`.
 
 ## Run it locally
 
-You need Node.js 20 or 22 and a Gemini API key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+Requirements:
+- Node.js 20 or 22.
+- Gemini API key from https://aistudio.google.com/apikey.
 
 ```powershell
-git clone [YOUR REPO URL]
+git clone [YOUR REPOSITORY URL]
 cd briefready
 
 cd server
 npm install
-copy .env.example .env      # then put your key in .env
-npm run dev                 # http://localhost:3000
+copy .env.example .env
+# Add your Gemini API key to .env
 
-# in a second terminal
-cd client
-npm install
-npm run dev                 # http://localhost:5173
+npm run dev
+# http://localhost:3000
 ```
 
-Without a key, the app still runs in rules-only mode.
+Open a second terminal:
 
-## Tests
+```powershell
+cd briefready/client
+npm install
+npm run dev
+# http://localhost:5173
+```
+
+Without a Gemini API key, the application still works in rules-only mode.
+
+## Run tests
+
+Backend:
 
 ```powershell
 cd server
 npm test
+npm run build
 ```
 
-Tests use a fake AI provider, so they need no API key and no internet. There is also a live smoke test: `.\scripts\smoke.ps1 -Base https://YOUR-LIVE-LINK`.
+Frontend:
+
+```powershell
+cd client
+npm test
+npm run build
+```
+
+## Evaluation
+
+The evaluation dataset and supporting files are maintained separately from the application.
+
+Important files:
+
+```text
+eval/
+  requests.json
+  baseline.json
+  ai-cache.json
+  fixes.json
+```
+
+The evaluation process is designed to:
+1. Run a consistent set of project requests.
+2. Compare extracted requirements against expected results.
+3. Measure evidence precision and recall.
+4. Track incorrectly confirmed requirements.
+5. Separate development and holdout performance.
+6. Record fixes and compare subsequent results.
+
+We report measured results separately from planned improvements to keep the reliability claims transparent.
 
 ## Project structure
 
-```
-server/src/
-  types.ts            the API contract (copied to client/src/types.ts)
-  app.ts, index.ts    Express app and server start
-  routes/ middleware/ the /api/analyze route, input limit, rate limit
-  pipeline/           rules, taxonomy, prompt, extract, schema, verifier, merge, brief, questions, analyze
-  llm/                provider interface and the Gemini provider
-  tests/              Vitest tests
-client/src/
-  components/         paste screen, review, brief editor, checklist, questions, copy
-  lib/ hooks/         API client, highlighting, export, browser draft storage
-docs/                 architecture, decisions, AI and libraries, user testing, contributions
+```text
+briefready/
+│
+├── server/
+│   └── src/
+│       ├── types.ts
+│       ├── app.ts
+│       ├── index.ts
+│       ├── routes/
+│       ├── middleware/
+│       ├── pipeline/
+│       ├── llm/
+│       └── tests/
+│
+├── client/
+│   └── src/
+│       ├── components/
+│       ├── lib/
+│       ├── hooks/
+│       └── types.ts
+│
+├── eval/
+│   ├── requests.json
+│   ├── baseline.json
+│   ├── ai-cache.json
+│   └── fixes.json
+│
+└── docs/
+    ├── ARCHITECTURE.md
+    ├── TECH_DECISIONS.md
+    ├── AI_AND_LIBRARIES.md
+    ├── USER_TESTING.md
+    └── CONTRIBUTIONS.md
 ```
 
 ## Honest limitations
 
-- AI output can still be wrong in its *judgement* (for example, calling something Confirmed that a human would call vague). The verifier proves the quoted words exist in the text. It cannot prove the AI interpreted them correctly. That is why every field is editable.
-- The vague-word list is English only.
-- The free hosting tier is slow on first load, and the free Gemini tier has usage limits. When the AI is unavailable, the app says so and shows the rules-only result.
-- Rate limiting is in memory, per server instance.
+- **AI judgement:** AI can still misinterpret the client's intentions. Evidence verification confirms that quoted words exist, but cannot independently prove that the interpretation is correct.
+- **Human review:** Requirements remain editable because the final decision should be reviewed by the developer or project owner.
+- **Language support:** The vague-word detection system currently focuses on English.
+- **AI availability:** Gemini free-tier usage limits can affect availability. Rules-only mode provides a fallback.
+- **Hosting:** The free Render hosting tier may sleep when idle, resulting in a slower first load.
+- **Rate limiting:** Rate limits are maintained in memory per server instance.
 
 ## Privacy
 
-Pasted text is sent to Google Gemini for analysis and is not stored on our server. Server logs contain only the result mode and timing, never the pasted content. Drafts stay in your browser and can be cleared from the footer. See [docs/AI_AND_LIBRARIES.md](docs/AI_AND_LIBRARIES.md) for the provider data-handling note.
+Pasted project requests are sent to Google Gemini for analysis and are not stored on our application server.
+
+- Server logs contain result mode and timing, not pasted request content.
+- Drafts are stored in the user's browser.
+- Users can clear their saved browser draft from the application footer.
+- AI provider data handling is described in `docs/AI_AND_LIBRARIES.md`.
 
 ## Documents
 
@@ -133,3 +340,11 @@ Pasted text is sent to Google Gemini for analysis and is not stored on our serve
 - [AI models, APIs, libraries and tools used](docs/AI_AND_LIBRARIES.md)
 - [User testing](docs/USER_TESTING.md)
 - [Team contributions](docs/CONTRIBUTIONS.md)
+
+---
+
+**Team Stark Industries 2.0**
+
+Built for Hackathon Round 3.
+
+**BriefReady — Because a good project starts with clear requirements.**

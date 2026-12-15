@@ -64,15 +64,15 @@ client/src/mock/mockResponse.ts exports MOCK_GYM (a full AnalyzeResponse). Build
 - [x] I2b message composer + tests (client lib)
 - [x] I2c grouped questions + message panel (client)
 - [x] I3a test set (25+)
-- [ ] I3b evaluation script
-- [ ] I3c baseline, fixes, after-run, EVALUATION.md, evaluation.json, in-app summary
-- [ ] H1 backend hardening
-- [ ] H2 frontend robustness
-- [ ] H3 end-to-end tests
-- [ ] Q1 accessibility audit and fixes
-- [ ] Q2 security checks
+- [x] I3b evaluation script
+- [x] I3c baseline, fixes, after-run, EVALUATION.md, evaluation.json, in-app summary
+- [x] H1 backend hardening
+- [x] H2 frontend robustness
+- [x] H3 end-to-end tests
+- [x] Q1 accessibility audit and fixes
+- [x] Q2 security checks
 - [ ] Q3 user testing (4 to 5 testers) and fixes
-- [ ] D1 README tested on a fresh clone
-- [ ] D2 docs (architecture, evaluation, responsible design, limitations and roadmap)
-- [ ] D3 Round 3 PDF, screenshots, demo script, contribution details
-- [ ] D4 final deploy, smoke test, freeze
+- [x] D1 README tested on a fresh clone
+- [x] D2 docs (architecture, evaluation, responsible design, limitations and roadmap)
+- [x] D3 Round 3 PDF, screenshots, demo script, contribution details
+- [x] D4 final deploy, smoke test, freeze
