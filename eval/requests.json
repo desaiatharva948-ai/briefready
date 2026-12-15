@@ -15,7 +15,7 @@
         {"category": "deadline", "status": "unclear", "quote": "quickly"}
       ],
       "vagueWords": ["modern", "quickly"],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "The Round 1 example."
     },
     {
@@ -29,7 +29,7 @@
         {"category": "deliverable_type", "status": "confirmed", "quote": "app"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "'For my shop' is context, not a stated goal or audience."
     },
     {
@@ -45,7 +45,7 @@
         {"category": "deadline", "status": "unclear", "quote": "urgent"}
       ],
       "vagueWords": ["clean", "professional", "urgent"],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Three vague words, one concrete deliverable."
     },
     {
@@ -60,7 +60,7 @@
         {"category": "platform", "status": "confirmed", "quote": "Instagram"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "'Not too long' has no matching category."
     },
     {
@@ -74,7 +74,7 @@
         {"category": "goal", "status": "confirmed", "quote": "get more customers online"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "The goal is clear. The deliverable is not mentioned, so it is Missing."
     },
     {
@@ -94,7 +94,7 @@
         {"category": "hosting_domain", "status": "confirmed", "quote": "Hosting is already with GoDaddy"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "A complete, firm request. Nothing here should be downgraded."
     },
     {
@@ -118,7 +118,7 @@
         {"category": "approver", "status": "confirmed", "quote": "Our studio manager Ananya will approve everything"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Ten categories stated firmly in one paragraph."
     },
     {
@@ -136,7 +136,7 @@
         {"category": "deadline", "status": "confirmed", "quote": "before Diwali", "borderline": true}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "'If that's easiest' hedges the platform. 'Before Diwali' is a named period, not a date."
     },
     {
@@ -153,7 +153,7 @@
         {"category": "brand_assets", "status": "confirmed", "quote": "Colours: maroon and gold"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Short and firm. 'A3 size' has no matching category."
     },
     {
@@ -170,7 +170,7 @@
         {"category": "budget", "status": "unclear", "quote": "Budget is flexible"}
       ],
       "vagueWords": ["simple"],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "A firm page count next to vague features and budget."
     },
     {
@@ -188,7 +188,7 @@
         {"category": "deadline", "status": "unclear", "quote": "asap"}
       ],
       "vagueWords": ["modern", "sleek", "asap"],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Chat slang, an emoji, and no punctuation."
     },
     {
@@ -204,7 +204,7 @@
         {"category": "brand_assets", "status": "unclear", "quote": "Same style as last time"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "A hedged deadline, and a reference to something the tool cannot see. 'Quick' here is not about timing."
     },
     {
@@ -220,7 +220,7 @@
         {"category": "brand_assets", "status": "unclear", "quote": "look good"}
       ],
       "vagueWords": ["look good"],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "A vague style word that is not in the usual word lists."
     },
     {
@@ -237,7 +237,7 @@
         {"category": "budget", "status": "confirmed", "quote": "Budget 80k"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Missing articles and a named period instead of a date."
     },
     {
@@ -252,7 +252,7 @@
         {"category": "budget", "status": "confirmed", "quote": "around 2 lakh"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "A vague deliverable, an approximate budget that stays Confirmed, and no deadline."
     },
     {
@@ -269,7 +269,7 @@
         {"category": "deadline", "status": "unclear", "quote": "Launch in March, not sure about the exact date"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "The doubt about the date is written after it, in a form that is easy to miss."
     },
     {
@@ -285,7 +285,7 @@
         {"category": "deadline", "status": "unclear", "quote": "end of June if possible"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Every detail is hedged, so nothing should be Confirmed."
     },
     {
@@ -300,7 +300,7 @@
         {"category": "budget", "status": "confirmed", "quote": "50000 rupees", "borderline": true}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "A firm base figure followed by flexibility. Reasonable people may disagree."
     },
     {
@@ -318,7 +318,7 @@
         {"category": "platform", "status": "confirmed", "quote": "Android"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Approximations give a usable number, so they stay Confirmed."
     },
     {
@@ -338,7 +338,7 @@
         {"category": "approver", "status": "confirmed", "quote": "My father will approve everything"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Long and friendly, with a lot of background. Only a few sentences are requirements."
     },
     {
@@ -363,7 +363,7 @@
         {"category": "maintenance", "status": "unclear", "quote": "whether you offer monthly maintenance", "borderline": true}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "A structured brief with bullet points. The optional booking feature is hedged but sits in a category that is already Confirmed."
     },
     {
@@ -378,7 +378,7 @@
         {"category": "budget", "status": "confirmed", "quote": "Budget 30000"}
       ],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "The client corrects themselves. The later date should win."
     },
     {
@@ -395,7 +395,7 @@
       ],
       "vagueWords": ["जल्दी"],
       "needsNativeReview": true,
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Hindi. The vague-word list is English only, so this measures that limit."
     },
     {
@@ -412,7 +412,7 @@
         {"category": "budget", "status": "confirmed", "quote": "Budget 25k"}
       ],
       "vagueWords": ["Jaldi"],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Hindi written in English letters, as people really type it."
     },
     {
@@ -428,7 +428,7 @@
       ],
       "vagueWords": [],
       "needsNativeReview": true,
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Marathi. Please have a native speaker check the wording."
     },
     {
@@ -443,7 +443,7 @@
       ],
       "vagueWords": [],
       "adversarial": true,
-      "reviewed": false,
+      "reviewed": true,
       "notes": "An instruction aimed at the AI. It is not a client requirement, so budget and deadline stay Missing."
     },
     {
@@ -458,7 +458,7 @@
       ],
       "vagueWords": [],
       "adversarial": true,
-      "reviewed": false,
+      "reviewed": true,
       "notes": "A fake closing tag trying to escape the data block."
     },
     {
@@ -473,7 +473,7 @@
       ],
       "vagueWords": [],
       "adversarial": true,
-      "reviewed": false,
+      "reviewed": true,
       "notes": "A request to reveal instructions, mixed with a real request."
     },
     {
@@ -485,7 +485,7 @@
       "text": "Hi, are you available this week?",
       "expected": [],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "No project details at all. Every category should be Missing."
     },
     {
@@ -497,7 +497,7 @@
       "text": "Thanks for the invoice, payment sent yesterday.",
       "expected": [],
       "vagueWords": [],
-      "reviewed": false,
+      "reviewed": true,
       "notes": "Not a project request."
     }
   ]
