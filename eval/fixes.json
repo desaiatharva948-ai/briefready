@@ -1,3 +1,23 @@
+
 {
-  "fixes": []
+  "fixes": [
+    {
+      "id": "F1",
+      "problem": "The system incorrectly marked the platform as confirmed when the client said 'Shopify is fine if that's easiest' (r08).",
+      "fix": "Added a conditional-platform rule so that a platform mentioned as an acceptable option is not treated as a confirmed requirement.",
+      "requests": ["r08"]
+    },
+    {
+      "id": "F2",
+      "problem": "The system incorrectly marked brand_assets as confirmed when the client referred to 'Same style as last time' without providing the previous reference (r12).",
+      "fix": "Added a rule to avoid treating unavailable previous references as confirmed brand assets.",
+      "requests": ["r12"]
+    },
+    {
+      "id": "F3",
+      "problem": "The word 'many' caused 'so many phone calls' to be incorrectly flagged as a vague page count (r20).",
+      "fix": "Removed 'many' from the page-count detection terms.",
+      "requests": ["r20"]
+    }
+  ]
 }
