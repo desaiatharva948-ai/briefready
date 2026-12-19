@@ -21,7 +21,7 @@
 |---|---|
 | Claude (Anthropic), via the claude.ai chat interface | Planning, and generating first drafts of the code, tests and documents for this repository. All code was run, tested and reviewed by the team member who owns that area before being committed |
 
-No other AI coding tools were used. [CORRECT THIS LINE IF THAT IS NOT TRUE.]
+No other AI coding tools were used.
 
 ## Datasets
 
@@ -69,6 +69,6 @@ Exact versions are in `server/package.json`, `client/package.json` and the lock 
 | Google Gemini API | AI extraction (the only external service called at runtime) |
 | Render | Hosting (free web service) |
 | GitHub | Source repository |
-| UptimeRobot (optional) | Pings `/api/health` to reduce cold starts. [REMOVE IF NOT USED] |
+| UptimeRobot | Pings `/api/health` to reduce cold starts. |
 
 No analytics, tracking, ads, databases or third-party scripts.
